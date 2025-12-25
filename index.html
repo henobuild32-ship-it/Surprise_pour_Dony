@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Lettre pour Dony</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #fff8f0;
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .letter {
+        background-color: #fff;
+        border: 2px solid #f0c0c0;
+        border-radius: 15px;
+        padding: 30px;
+        max-width: 600px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        display: none;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+    }
+
+    .letter.show {
+        display: block;
+        opacity: 1;
+    }
+
+    h1 {
+        color: #e63946;
+        font-size: 2em;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 1.1em;
+        line-height: 1.6;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 12px 20px;
+        font-size: 1em;
+        color: #fff;
+        background-color: #e63946;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+        background-color: #d62828;
+        transform: scale(1.05);
+    }
+
+    #startBtn {
+        font-size: 1.2em;
+        padding: 15px 25px;
+        margin-top: 20px;
+    }
+
+    #instructionsStart {
+        margin-bottom: 15px;
+        font-size: 1.1em;
+        color: #555;
+    }
+
+    #instructionsConfess {
+        margin-top: 20px;
+        font-size: 1em;
+        color: #555;
+    }
+
+    #confessMessage {
+        margin-top: 20px;
+        color: #555;
+        display: none;
+        line-height: 1.5;
+    }
+</style>
+</head>
+<body>
+
+<!-- Instructions et bouton de départ -->
+<div id="startContainer">
+    <p id="instructionsStart">Clique sur le bouton ci-dessous pour me saluer ❤️</p>
+    <button id="startBtn">Salut Ma Dony ❤️</button>
+</div>
+
+<!-- Lettre principale -->
+<div class="letter" id="letter">
+    <h1>Coucou Ma Dony ❤️</h1>
+    <p>
+        Joyeux Noël à toi, celle qui fait fondre mon cœur à chaque sourire. 🎄✨<br>
+        En cette période de fêtes, je veux que tu saches que tu es pour moi un cadeau précieux.<br>
+        Ta douceur, ton rire et ta lumière illuminent mes journées plus que toutes les décorations de Noël réunies.<br><br>
+        Que Dieu te bénisse abondamment et remplisse ta vie de joie, de santé, et de prospérité.<br>
+        Que chaque instant de cette journée soit rempli de rires, d’amour et de paix.<br>
+        Que tous tes rêves, même les plus fous, trouvent le chemin de la réalité, et que ton cœur reste toujours rempli de bonheur et d’espérance.<br><br>
+        Je te souhaite également de trouver chaque jour des raisons de sourire, de croire en toi et en ce que la vie peut offrir de plus beau.<br>
+        Merci d’être celle qui rend mes jours meilleurs et plus lumineux. 💖
+    </p>
+
+    <p id="instructionsConfess">Quand tu te sens prête, clique sur ce bouton pour que je te dise quelque chose 💌</p>
+    <button id="confessBtn">J'ai un truc à t'avouer...</button>
+    <p id="confessMessage"></p>
+</div>
+
+<script>
+    const startBtn = document.getElementById('startBtn');
+    const startContainer = document.getElementById('startContainer');
+    const letter = document.getElementById('letter');
+    const confessBtn = document.getElementById('confessBtn');
+    const confessMessage = document.getElementById('confessMessage');
+
+    // Afficher la lettre après le clic sur "Salut Ma Dony"
+    startBtn.addEventListener('click', () => {
+        startContainer.style.display = 'none';
+        letter.classList.add('show');
+    });
+
+    // Afficher le message d'avoué
+    confessBtn.addEventListener('click', () => {
+        confessMessage.style.display = 'block';
+        confessMessage.innerHTML = `
+        J'ai le trac de te le dire...<br>
+        Je ne suis pas encore prêt, je ne pense pas que ce soit le bon moment...<br>
+        Mais sache que tu comptes énormément pour moi, et que ce que je ressens pour toi est sincère.<br>
+        Je voulais simplement que tu saches que quelque chose de spécial grandit dans mon cœur pour toi, et qu'un jour, je te le dirai.
+        `;
+    });
+</script>
+
+</body>
+</html>
